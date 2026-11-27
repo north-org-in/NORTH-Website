@@ -1,0 +1,6 @@
+.navigation { background: #fff; border-bottom: 1px solid #dfe6ef; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 16px 0; list-style: none; }
+.links a { display: block; padding: 10px 0; font-size: .875rem; color: #030194; text-underline-offset: 8px; }
+.links a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-color: #00ffff; text-decoration-thickness: 3px; }
+.links a:hover { text-decoration: underline; text-decoration-color: #00ffff; }
+@media (max-width: 600px) { .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } }

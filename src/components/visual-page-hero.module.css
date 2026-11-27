@@ -1,0 +1,31 @@
+.hero { background: #fff; border-bottom: 1px solid #e2e8f1; padding: 28px 0 56px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 64px); padding-top: 24px; }
+.copy { padding-block: 12px 32px; }
+.eyebrow { display: flex; gap: 12px; align-items: center; color: #030194; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.eyebrow > span { width: 32px; height: 3px; background: #00ffff; flex-shrink: 0; }
+.copy h1 { color: #030194; margin: 24px 0 22px; max-width: 650px; font-size: clamp(2.2rem, 3.7vw, 3.65rem); line-height: 1.12; letter-spacing: -.05em; text-wrap: balance; }
+.description { font-size: 1.0625rem; color: #595b74; line-height: 1.85; max-width: 580px; }
+.theme { display: flex; align-items: center; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f1; color: #030194; font-size: .875rem; font-weight: 600; }
+.theme > span { display: block; height: 20px; width: 3px; background: #00ffff; flex-shrink: 0; }
+.figure { position: relative; min-width: 0; margin: 0; padding: 0 0 0 12px; }
+.imageFrame { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 28px 6px 28px 6px; background: #030194; }
+.imageFrame::after { content: ''; position: absolute; inset: 0; border: 1px solid #03019414; border-radius: inherit; pointer-events: none; }
+.imageFrame img { object-fit: cover; }
+.figure::before { content: ''; position: absolute; top: 22px; left: 0; bottom: 52px; width: 42px; background: #00ffff; border-radius: 16px 0 0 16px; }
+.figure figcaption { padding-top: 12px; color: #686783; font-size: .75rem; line-height: 1.6; }
+@media (min-width: 1400px) { .imageFrame { aspect-ratio: 6 / 5; } }
+@media (max-width: 800px) {
+  .hero { padding: 22px 0 32px; }
+  .layout { grid-template-columns: 1fr; gap: 20px; padding-top: 10px; }
+  .copy { padding-block: 8px 0; }
+  .copy h1 { font-size: clamp(2.1rem, 6.5vw, 3.2rem); max-width: 640px; margin-block: 20px; }
+  .description { font-size: 1rem; }
+  .theme { margin-top: 22px; padding-top: 16px; }
+  .imageFrame { aspect-ratio: 16 / 10; border-radius: 22px 5px 22px 5px; }
+  .figure { padding-left: 8px; }
+  .figure::before { top: 16px; bottom: 54px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .imageFrame img { transition: transform .5s ease; }
+  .figure:hover img { transform: scale(1.025); }
+}

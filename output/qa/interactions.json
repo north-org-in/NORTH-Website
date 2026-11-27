@@ -1,0 +1,70 @@
+[
+  {
+    "test": "Mobile menu opens",
+    "pass": true
+  },
+  {
+    "test": "Mobile Escape returns focus",
+    "pass": true
+  },
+  {
+    "test": "Mobile route closes menu",
+    "pass": true
+  },
+  {
+    "test": "Publication filters reset",
+    "pass": true
+  },
+  {
+    "test": "Resize closes independent menus",
+    "pass": true
+  },
+  {
+    "test": "Desktop Escape returns focus",
+    "pass": true
+  },
+  {
+    "test": "Desktop outside click closes menu",
+    "pass": true
+  },
+  {
+    "test": "Keyboard accordions /about",
+    "pass": true,
+    "count": 5
+  },
+  {
+    "test": "Keyboard accordions /about/governance",
+    "pass": true,
+    "count": 4
+  },
+  {
+    "test": "Keyboard accordions /research",
+    "pass": true,
+    "count": 3
+  },
+  {
+    "test": "Keyboard accordions /collaborations",
+    "pass": true,
+    "count": 4
+  },
+  {
+    "test": "Collaboration category preselected",
+    "pass": true
+  },
+  {
+    "test": "Unconfigured enquiry submission disabled",
+    "pass": true
+  },
+  {
+    "test": "Project search and status filter work without records",
+    "pass": true
+  },
+  {
+    "test": "News category filter responds",
+    "pass": true
+  },
+  {
+    "test": "404 return-home navigation",
+    "pass": true
+  }
+]

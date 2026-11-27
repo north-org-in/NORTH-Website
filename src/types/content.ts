@@ -1,0 +1,32 @@
+export type SEO = { title?: string; description?: string };
+export type ResearchArea = {slug:string;title:string;shortTitle:string;summary:string;description:string;objectives:string[];icon:'microscope'|'people'|'flask'|'scan'|'heart'|'network';source:string};
+export type ResearchProject = {slug:string;title:string;summary:string;description:string;area:string;status:'planned'|'active'|'completed';investigator?:string;collaborators?:string[];startDate?:string;publications:string[];image?:string;seo?:SEO};
+export type Publication = {slug:string;title:string;authors:string[];abstract:string;journal:string;year:number;doi?:string;url?:string;area:string;type:string};
+export type NewsArticle = {slug:string;title:string;date:string;category:string;summary:string;body:string[];image?:string;seo?:SEO};
+export type Programme = {slug:string;title:string;summary:string;description:string;objectives:string[];status:'proposed'|'active';source:string};
+export type LeadershipProfile = {name:string;role:string;email?:string;biography?:string;credentials?:string[];source:string};
+export type InstitutionalDocument = {title:string;url:string;date?:string;status:'draft'|'approved';summary:string};
+export type Collaboration = {title:string;institution:string;summary:string;status:'proposed'|'formalised';url?:string};
+export type Event = {slug:string;title:string;startDate:string;endDate?:string;location?:string;description:string;registrationUrl?:string};
+export type CommunityPhoto = {
+  src: string;
+  alt: string;
+  caption?: string;
+  credit?: string;
+};
+export type CommunityInitiative = {
+  slug: string;
+  title: string;
+  summary: string;
+  description: string[];
+  category: string;
+  status: 'upcoming' | 'ongoing' | 'completed';
+  startDate: string;
+  endDate?: string;
+  location?: string;
+  cover?: CommunityPhoto;
+  photos: CommunityPhoto[];
+  updates?: {date: string; title: string; text: string}[];
+  resources?: {title: string; url: string}[];
+  published: boolean;
+};
