@@ -1,0 +1,54 @@
+.scrollHint { display: none; }
+.rail :global(.research-card-image),
+.rail :global(.research-expanded-summary) { display: none; }
+
+@media (max-width: 1024px) {
+  .rail:global(.research-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail > :global(.research-card) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    min-height: 560px;
+    padding: 25px;
+  }
+  .rail > :global(.research-card) :global(.icon-box) { margin-bottom: 22px; flex-shrink: 0; }
+  .rail :global(.research-card-image) {
+    display: block;
+    position: relative;
+    flex: 1 0 120px;
+    min-height: 120px;
+    margin: 8px 0 20px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eaffff;
+  }
+  .rail :global(.research-card-image) img { object-fit: cover; }
+  .rail :global(.research-standard-summary) { display: none; }
+  .rail :global(.research-expanded-summary) { display: inline; }
+  .rail > :global(.research-card) > p { margin-top: auto; }
+  .rail > :global(.research-card) :global(.card-link) { margin-top: 0; }
+}
+
+@media (max-width: 700px) {
+  .rail:global(.research-grid) {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 597px);
+    align-items: stretch;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 4px;
+    overscroll-behavior-x: contain;
+    padding: 4px 4px 18px;
+    margin: -4px -4px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #030194 #e4f6fa;
+  }
+  .rail > :global(.research-card) {
+    scroll-snap-align: start;
+  }
+  .scrollHint { display: block; margin: 14px 0 0; color: #030194; font-size: .875rem; }
+}

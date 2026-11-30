@@ -20,6 +20,8 @@ npm run start
 
 `next/font` downloads and self-hosts Manrope and Inter during builds; the build environment needs access to Google Fonts. Visitors make no Google Fonts requests.
 
+To preview from another device on the same Wi-Fi, run `npm run dev:lan` and open `http://<your-PC-IPv4-address>:3000` on that device. Add the PC's current IPv4 address to `allowedDevOrigins` in `next.config.ts` if it changes. Keep the server running while previewing.
+
 ## Architecture
 
 - `src/app`: server-rendered institutional pages, dynamic detail templates, metadata and contact endpoint.
@@ -82,7 +84,7 @@ The route checker expects the production server on port 3000 and crawls internal
 
 ## Assets and sources
 
-The homepage uses four original AI-generated research images in a one-second, full-width slideshow. See [image prompts and implementation notes](docs/HERO_IMAGES.md). The earlier laboratory photograph remains available as a local asset from Unsplash: https://images.unsplash.com/photo-1579154204601-01588f351e67. It does not depict NORTH. The supplied `NORTH Themes.png` informed card treatment, spacing and navy typography. Content is derived from `NORTH application.pdf` and `Grounds for Application - NORTH.pdf`. Institutional sites used only for architecture/editorial inspiration: https://www.mdrf.in/, https://www.broadinstitute.org/, https://www.sanger.ac.uk/, https://www.embl.org/. Their branding, content and assets are not reproduced.
+The homepage uses four Unsplash photographs in a one-second, full-width slideshow. See [photography sources and credits](docs/HOMEPAGE_STOCK_PHOTOS.md). Mobile and tablet research cards reuse credited Unsplash photographs with expanded summaries; mobile keeps horizontal scrolling and tablet uses two columns. Programme cards stack only on mobile, with reduced-motion support. The NORTH Journal section opens an email request for future newsletter updates; it does not register subscriptions automatically. The supplied `NORTH Themes.png` informed card treatment, spacing and navy typography. Content is derived from `NORTH application.pdf` and `Grounds for Application - NORTH.pdf`. Institutional sites used only for architecture/editorial inspiration: https://www.mdrf.in/, https://www.broadinstitute.org/, https://www.sanger.ac.uk/, https://www.embl.org/. Their branding, content and assets are not reproduced.
 
 See `CONTENT_VERIFICATION.md` before publication.
 

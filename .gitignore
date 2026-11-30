@@ -6,3 +6,4 @@ out/
 *.tsbuildinfo
 tmp/
 .sites-runtime/
+output/qa/

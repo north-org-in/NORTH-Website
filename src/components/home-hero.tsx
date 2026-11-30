@@ -96,7 +96,6 @@ export function HomeHero() {
         </div>
       </div>
       <div className="hero-carousel-bottom">
-        <p>Photo: <a href={heroSlides[active].creditUrl} target="_blank" rel="noopener noreferrer">{heroSlides[active].photographer} / Unsplash</a><br/>Stock photography · not NORTH facilities</p>
         <button className="hero-playback" data-playback-toggle aria-label={playing ? 'Pause image slideshow' : 'Play image slideshow'}
           aria-pressed={!playing} disabled={!canPlay || !ready} onClick={() => setPlaying(current => !current)}>
           {playing ? <Pause size={16}/> : <Play size={16}/>}<span>{playing ? 'Pause' : 'Play'}</span>

@@ -1,9 +1,19 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Microscope,Users,FlaskConical,ScanLine,HeartPulse,Network,BookOpen,ShieldCheck } from 'lucide-react';
 import type { ResearchArea, Programme, LeadershipProfile, ResearchProject, Publication,NewsArticle } from '@/types/content';
 import { StatusIndicator } from './layout';
 const icons={microscope:Microscope,people:Users,flask:FlaskConical,scan:ScanLine,heart:HeartPulse,network:Network};
-export function ResearchAreaCard({area}:{area:ResearchArea}){const Icon=icons[area.icon];return <Link href={`/research/areas/${area.slug}`} className="research-card"><span className="icon-box"><Icon size={25} strokeWidth={1.5}/></span><h3>{area.shortTitle}</h3><p>{area.summary}</p><span className="card-link">Explore priority</span></Link>}
+export function ResearchAreaCard({area,featuredContent}:{area:ResearchArea;featuredContent?:{image:{src:string;alt:string};summary:string}}){
+ const Icon=icons[area.icon];
+ return <Link href={`/research/areas/${area.slug}`} className="research-card">
+  <span className="icon-box"><Icon size={25} strokeWidth={1.5}/></span>
+  <h3>{area.shortTitle}</h3>
+  {featuredContent&&<span className="research-card-image"><Image src={featuredContent.image.src} alt={featuredContent.image.alt} fill sizes="(max-width: 700px) 85vw, (max-width: 1024px) 45vw, 1px"/></span>}
+  <p>{featuredContent?<><span className="research-standard-summary">{area.summary}</span><span className="research-expanded-summary">{featuredContent.summary}</span></>:area.summary}</p>
+  <span className="card-link">Explore priority</span>
+ </Link>;
+}
 export function ProgrammeCard({programme}:{programme:Programme}){return <article className="programme-card"><StatusIndicator>{programme.status==='proposed'?'Proposed initiative':'Active programme'}</StatusIndicator><h3><Link href={`/programmes/${programme.slug}`}>{programme.title}</Link></h3><p>{programme.summary}</p><Link className="text-link" href={`/programmes/${programme.slug}`}>Read programme objectives</Link></article>}
 export function LeadershipCard({profile,sourceNote='Named in NORTH’s incorporation grounds.'}:{profile:LeadershipProfile;sourceNote?:string|null}){return <article className="leadership-card"><span className="icon-box"><Users size={24}/></span><p className="eyebrow">{profile.role}</p><h3>{profile.name}</h3>{profile.email&&<p><a className="text-link" href={`mailto:${profile.email}`} style={{overflowWrap:"anywhere"}}>{profile.email}</a></p>}{profile.biography&&<p>{profile.biography}</p>}{sourceNote&&<p className="muted">{sourceNote}</p>}</article>}
 export function ProjectCard({project}:{project:ResearchProject}){return <article className="programme-card"><StatusIndicator>{project.status}</StatusIndicator><h3><Link href={`/research/projects/${project.slug}`}>{project.title}</Link></h3><p>{project.summary}</p><Link className="text-link" href={`/research/projects/${project.slug}`}>Project details</Link></article>}
