@@ -1,6 +1,6 @@
 # NORTH institutional website
 
-A multi-page, responsive Next.js App Router website for Northern Organisation for Research, Therapeutics & Health. The design uses white surfaces, primary blue (#030194), cyan accents (#00FFFF), Manrope headings and Inter body text. NORTH is consistently described as a proposed not-for-profit organisation under incorporation.
+A multi-page, responsive Next.js App Router website for Northern Organisation for Research, Therapeutics & Health. The design uses white surfaces, primary blue (#030194), cyan accents (#00FFFF), Manrope headings and Inter body text. NORTH is a not-for-profit Section 8 company. Company details are maintained in `src/content/institution.ts`.
 
 ## Run locally
 
