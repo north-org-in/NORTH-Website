@@ -91,3 +91,6 @@ See `CONTENT_VERIFICATION.md` before publication.
 ## Community initiatives
 
 The dedicated `/programmes/community-initiatives` page combines ongoing activities, upcoming activities, past highlights and photographs. Add approved records in `src/content/community-initiatives.ts` and place images in `public/images/community/`. See [the community publishing guide](docs/COMMUNITY_INITIATIVES.md) for status updates, captions, image enlargement and draft handling. The collection starts empty; activities on the external reference website have not been attributed to NORTH.
+
+
+Release update: improved responsive research cards and homepage sections.
