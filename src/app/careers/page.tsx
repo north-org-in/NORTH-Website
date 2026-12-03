@@ -9,7 +9,7 @@ export default function Careers() {
   return <>
     <PageHero eyebrow="Careers" title="Bring your curiosity. Contribute with purpose." description="Discover opportunities to contribute to NORTH’s purpose through scientific enquiry, technology and better health for communities." />
     <Section>
-      <SectionHeading eyebrow="Opportunities at NORTH" title="Building our future team." description="NORTH is under incorporation. Approved vacancies, eligibility criteria and application details will be published here when available." />
+      <SectionHeading eyebrow="Opportunities at NORTH" title="Building our future team." description="Approved vacancies, eligibility criteria and application details will be published here when available." />
       <div className="programme-card">
         <p className="eyebrow">Current openings</p>
         <h2>No vacancies currently advertised.</h2>

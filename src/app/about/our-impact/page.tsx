@@ -13,7 +13,7 @@ export default function OurImpact() {
     <AboutNavigation current="/about/our-impact" />
     <Section>
       <div className="editorial-grid"><div><p className="eyebrow">Our intended impact</p><h2>Public benefit at the centre.</h2></div>
-        <div className="prose"><p>{institution.mission}</p><p>NORTH is under incorporation. The outcomes described here express our founding objectives; they are not claims of completed programmes, measured results or established services.</p></div>
+        <div className="prose"><p>{institution.mission}</p><p>The outcomes described here express our founding objectives; they are not claims of completed programmes, measured results or established services.</p></div>
       </div>
     </Section>
     <Section className="surface">

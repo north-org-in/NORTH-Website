@@ -6,11 +6,17 @@
 - `Grounds for Application - NORTH.pdf`: explicitly states Section 8 company under incorporation; names Dr. Kulwant and Dr. Priyanka Joshi as proposed directors.
 - Proposed objects are presented as intentions, not operational claims. No studies, publications, partner logos, facilities, awards or numerical achievements have been invented.
 
+## Updated company details
+
+- The project owner supplied CIN `U72100RJ2026NPL120051` and the registered office address on 3 December 2026. These replace the earlier formation-stage copy and missing address.
+- Registered office: 2nd Floor, H-226, RIICO Indl. Area, Bhiwadi, Bhiwari Ind. Area. Alwar, Tijara, Alwar- 301019, Rajasthan.
+- Programme, service and leadership claims still require their own approval.
+
 ## Required institutional review
 
-- Confirm current incorporation status, approved legal name and registration particulars. Update the central institutional configuration and status copy together.
+- Confirm any future changes to the approved legal name and registration particulars. Update the central institutional configuration and status copy together.
 - Approve the temporary typographic wordmark, favicon, wording and image selection.
-- Confirm official domain, address, public email and telephone. None have been invented.
+- Confirm official domain, public email and telephone. The registered address above was supplied by the project owner.
 - Confirm consent to publish the proposed director names and exact titles. Obtain approved biographies/qualifications before adding any.
 - Approve the interpretation and grouping of research priorities and proposed programmes.
 - Verify all necessary regulatory/ethical approvals before describing any programme, clinical study or medical service as active.

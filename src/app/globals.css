@@ -241,3 +241,5 @@ footer :focus-visible{outline-color:var(--accent)}
 .mobile-nav a:hover,.mobile-nav summary:hover{color:var(--primary);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1200px){.desktop-nav{font-size:.8rem;gap:14px}.mega-grid{gap:34px}.mega-panel{padding-block:36px}}
 @media(max-width:1000px){.mega-panel{display:none}.desktop-nav{display:none}}
+
+.footer-brand .footer-company-details{font-size:.875rem;line-height:1.65;overflow-wrap:anywhere;margin-top:16px;margin-bottom:0}
