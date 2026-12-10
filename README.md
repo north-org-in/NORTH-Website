@@ -4,7 +4,7 @@ A multi-page, responsive Next.js App Router website for Northern Organisation fo
 
 ## Run locally
 
-Node.js 22.13 or newer is recommended.
+Node.js 24 is recommended for the website, integration scripts and Sanity Studio.
 
 ```sh
 npm install
@@ -33,7 +33,7 @@ To preview from another device on the same Wi-Fi, run `npm run dev:lan` and open
 - `src/lib/validation`: shared Zod validation.
 - `src/app/globals.css`: CSS variables, Tailwind integration, responsive layout and reduced-motion rules.
 
-Server components are the default. Client code is limited to navigation, filters and the form. Dependencies are locked in `package-lock.json`. No database, authentication or mock admin interface is included.
+Server components are the default. Dependencies are locked in `package-lock.json`. The Sanity and Supabase foundation includes provider adapters, database migrations, access controls and private file policies. Our Peoples reads published Sanity profiles when configured; other public sections retain their local content. The researcher portal and operations dashboard are later implementation phases.
 
 ## Content editing
 
@@ -65,11 +65,13 @@ The endpoint validates on the server with Zod, checks origin and content type, r
 
 Import this repository into Vercel as a Next.js project; use `npm run build`, the default output and the Node.js runtime. Configure the official `NEXT_PUBLIC_SITE_URL` before the production build. Add contact variables only after delivery and privacy review. Redeploy after changing build-time public variables. No official domain has been assumed: absent this variable, robots disallows crawling, metadata requests no indexing, and the sitemap is empty. Next.js may warn about a missing metadata base in this mode. Each page has unique titles/descriptions; canonical URLs and the populated sitemap activate with the domain. Security headers are in `next.config.ts`. Existing unknown paths return the custom 404; there are no legacy URLs needing redirects yet.
 
-The project is prepared for Vercel but has not been deployed to a hosting account. Keep preview deployments unindexed until institutional review is complete.
+Follow [the production deployment guide](docs/DEPLOYMENT.md) to connect the public people directory to Sanity on Vercel. Configure Production and Preview environments separately, and preserve existing contact-service variables.
 
-## Future Sanity migration
+## Sanity and Supabase foundation
 
-Create Sanity schemas matching `src/types/content.ts`, with required slugs and references between areas, projects and publications. Add publication approval and draft controls in Studio. Replace local getters in `src/lib/content/index.ts` with server-side Sanity queries that return the same DTOs; migrate page callers to `await` the getters. Keep tokens server-only. Validate CMS data at the access boundary with Zod, resolve images to approved assets, and add tag-based cache invalidation through a signed webhook. Add draft preview separately with authenticated access. The UI can retain its current props. Sanity Studio is deliberately deferred.
+Use the [foundation setup guide](docs/FOUNDATION_SETUP.md) to create the free projects, fill the ignored local environment file, apply the three ordered migrations and bootstrap the first administrator. Run `npm run foundation:check` to validate configuration without printing secrets and `npm run test:database` to execute the migration and access-policy tests locally. The separate Sanity Studio starts with `npm run studio:dev` once its public identifiers are configured.
+
+See the [platform architecture](docs/PLATFORM_ARCHITECTURE.md) for data ownership and workflows, and the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for subsequent delivery phases. Cloud migrations and hosted Auth/Storage smoke tests are required for each new Supabase project. Only Our Peoples has a public Sanity adapter in this phase.
 
 ## Verification
 

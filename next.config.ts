@@ -1,4 +1,6 @@
 import type { NextConfig } from 'next';
+import { validatePlatformEnvironment } from './src/lib/platform/config';
+validatePlatformEnvironment(process.env);
 const config: NextConfig = {
   allowedDevOrigins: ['127.0.0.1', '192.168.1.2'],
   poweredByHeader: false,

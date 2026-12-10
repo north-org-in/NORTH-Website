@@ -7,3 +7,8 @@ out/
 tmp/
 .sites-runtime/
 output/qa/
+.sanity/
+.vercel/
+dist/
+supabase/.temp/
+supabase/.branches/

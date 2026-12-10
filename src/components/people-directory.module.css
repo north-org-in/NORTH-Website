@@ -1,0 +1,32 @@
+.directory { color: var(--text); }
+.tabs { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--primary); font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.4; cursor: pointer; transition: background .2s, border-color .2s; }
+.tabs button:hover { border-color: var(--primary); background: #f5f5ff; }
+.tabs button[aria-selected='true'] { background: var(--primary); border-color: var(--primary); color: white; box-shadow: inset 0 -3px var(--accent); }
+.count { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 5px; border-radius: 50%; background: #e6ffff; color: var(--primary); font-size: .72rem; }
+.tabs button:focus-visible, .panel:focus-visible, .biography summary:focus-visible, .email:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.panel { padding-top: 32px; }
+.panel[hidden] { display: none; }
+.groupHeading { margin-bottom: 28px; }
+.groupHeading h3 { color: var(--primary); margin: 0 0 10px; font-size: 1.65rem; line-height: 1.3; }
+.groupHeading p { color: var(--muted); margin: 0; max-width: 65ch; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 28px 24px; }
+.card { min-width: 0; overflow: hidden; background: white; border: 1px solid var(--border); border-radius: var(--radius); }
+.portrait { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(140deg, #edffff, #f4f4ff); }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.initials { display: grid; place-items: center; width: 45%; aspect-ratio: 1; border: 1px solid #03019420; border-radius: 50%; color: var(--primary); background: #ffffff99; font-size: clamp(2.8rem, 5vw, 4rem); letter-spacing: -.06em; font-weight: 600; }
+.cardBody { padding: 25px; border-top: 3px solid var(--accent); }
+.card h4 { margin: 0 0 12px; color: var(--primary); font-size: 1.3rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.role { margin: 0; color: var(--text); font-size: .93rem; line-height: 1.65; }
+.affiliation { margin: 8px 0 0; font-size: .85rem; color: var(--muted); line-height: 1.6; }
+.email { display: inline-block; margin-top: 16px; color: var(--primary); font-size: .85rem; overflow-wrap: anywhere; text-underline-offset: 4px; }
+.email:hover { text-decoration: underline; }
+.biography { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; }
+.biography summary { color: var(--primary); font-size: .85rem; font-weight: 600; cursor: pointer; }
+.biography p { margin: 16px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.8; overflow-wrap: anywhere; white-space: pre-line; }
+.empty { padding: 38px 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--soft); }
+.empty p { margin: 0; color: var(--muted); line-height: 1.8; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tabs { gap: 10px; } .tabs button { flex: 1 1 calc(50% - 10px); } }
+@media (max-width: 600px) { .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 22px; } .tabs button { min-width: 0; min-height: 70px; flex-direction: column; gap: 7px; padding: 12px 8px; font-size: .76rem; } .grid { grid-template-columns: minmax(0, 1fr); gap: 22px; } .groupHeading h3 { font-size: 1.4rem; } .groupHeading p { font-size: .9rem; } .cardBody { padding: 24px; } .initials { font-size: 3.8rem; } .empty { padding: 28px 22px; } }
+@media (prefers-reduced-motion: reduce) { .tabs button { transition: none; } }
