@@ -16,6 +16,7 @@ export default function Careers() {
         <p>Please check this page for future announcements. For general careers enquiries, contact our office.</p>
         <a className="button button-primary" href={`mailto:${institution.email}?subject=Careers%20enquiry`}>Email careers enquiries</a>
         <p><a className="text-link" href={`mailto:${institution.email}`}>{institution.email}</a></p>
+        <p>For vacancy enquiries, call <a className="text-link" href="tel:+918448407923">+91 84484 07923</a>.</p>
       </div>
     </Section>
     <Section className="surface">
