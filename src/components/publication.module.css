@@ -1,0 +1,4 @@
+.item { overflow-wrap: anywhere; }
+.abstract, .notice { white-space: pre-line; }
+.links { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 20px; }
+.notice { border-left: 3px solid #00ffff; background: #f0ffff; padding: 16px; color: #030194; }

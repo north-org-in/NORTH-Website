@@ -1,6 +1,6 @@
 # NORTH foundation setup
 
-The foundation is implemented in the repository. Each deployment must configure its Sanity and Supabase projects using the steps below. Our People and Research Projects read published Sanity content when that integration is enabled; other public sections continue using their existing local content until their CMS adapters are implemented.
+The foundation is implemented in the repository. Each deployment must configure its Sanity and Supabase projects using the steps below. Our People, Research Projects and Publications read published Sanity content when that integration is enabled; other public sections continue using their existing local content until their CMS adapters are implemented.
 
 ## What is ready
 
@@ -85,6 +85,14 @@ Open `supabase/bootstrap-admin.sql` in the Supabase SQL editor, replace the emai
 
 Later administrators can call `north_set_user_role` through a verified, signed-in application session. A researcher cannot call it successfully. Supabase service keys are for trusted server operations, not for impersonating a user or skipping the application permission checks.
 
+## Publications directory
+
+In Studio, use **Approved publications**, not **Published research projects**, to add research papers to `/research/publications`. Supply a title, generated slug, abstract, at least one author, publication date and output type. Click **Publish** after approval. Journal and research-area references are optional. The year filter uses the publication date; new referenced research areas are included automatically in the filter.
+
+Enter an existing DOI as an identifier or a `https://doi.org/` URL. An HTTPS journal URL is the fallback when no DOI is provided. Upload only a final PDF approved for public release to **Approved PDF**; it is linked from Sanity's asset CDN without downloading it on page load. Licence text and public correction/withdrawal notices appear with the paper. Never upload a manuscript awaiting review here. Listing a paper does not perform peer review or assign a DOI.
+
+Published records refresh on requests after the 60-second cache interval; allow a refresh cycle and reload. Content changes need no code deployment, and Studio need not remain running. Drafts and incomplete records stay hidden. Connection failures show an availability message rather than an empty publication count. No write token or Supabase key is needed for this public page.
+
 ## Start Sanity Studio
 
 ### Our Peoples directory
@@ -117,7 +125,7 @@ Never upload private manuscripts or photographs awaiting public-release approval
 
 ## Enable and smoke test
 
-After migrations and administrator bootstrap, set `NORTH_SUPABASE_ENABLED=true` locally and restart Next.js. Set `NORTH_SANITY_ENABLED=true` after the Sanity project and keys are correct. Run the configuration check again. These switches make adapters available; they do not yet replace the public website's local content getters.
+After migrations and administrator bootstrap, set `NORTH_SUPABASE_ENABLED=true` locally and restart Next.js. Set `NORTH_SANITY_ENABLED=true` after the Sanity project and keys are correct. Run the configuration check again. With Sanity enabled, Our People, Research Projects and Publications read published cloud content. Other sections retain their local getters until their CMS adapters are implemented.
 
 Before production deployment, test real hosted Auth and Storage with controlled accounts: anonymous, researcher A, researcher B, assigned coordinator and editor. Confirm cross-user denial, role assignment restrictions, file MIME/size enforcement, signed download links and cookie rotation. The automated embedded PostgreSQL tests execute migrations and RLS, but they do not replace these hosted API checks or a multi-connection load test.
 

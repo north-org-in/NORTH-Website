@@ -33,7 +33,7 @@ To preview from another device on the same Wi-Fi, run `npm run dev:lan` and open
 - `src/lib/validation`: shared Zod validation.
 - `src/app/globals.css`: CSS variables, Tailwind integration, responsive layout and reduced-motion rules.
 
-Server components are the default. Dependencies are locked in `package-lock.json`. The Sanity and Supabase foundation includes provider adapters, database migrations, access controls and private file policies. Our People and Research Projects read published Sanity content when configured; other public sections retain their local content. The researcher portal and operations dashboard are later implementation phases.
+Server components are the default. Dependencies are locked in `package-lock.json`. The Sanity and Supabase foundation includes provider adapters, database migrations, access controls and private file policies. Our People, Research Projects and Publications read published Sanity content when configured; other public sections retain their local content. The researcher portal and operations dashboard are later implementation phases.
 
 ## Content editing
 
@@ -41,7 +41,7 @@ Edit organisation information and verification requirements in `src/content/inst
 
 Manage approved projects in Sanity Studio under **Published research projects**. Provide a title, generated slug, summary and project status, then publish. Body text supports formatting, lists and external journal links. Research area, investigators and dates are optional. Listings receive summaries only; full content is fetched on the detail page. New project URLs work after publication without another code deployment, and the directory, details and sitemap revalidate every 60 seconds. The local `projects` collection remains the fallback only when Sanity is disabled.
 
-Add verified publication records to `publications`. Supply real author names, journal, year, type, abstract and research-area slug; DOI or external URL is optional. Search and filters derive from the collection. Add approved articles to `news` with an ISO date, category, summary and paragraph array; `/news/[slug]`, related articles and the homepage update section activate automatically. Images and SEO metadata are modelled for later editorial expansion; optional project/news cover imagery is not currently rendered. Do not insert demonstration records into public collections.
+Manage papers in Sanity Studio under **Approved publications**. Add a title, generated slug, abstract, authors, publication date and output type, then Publish. Journal, research area, existing DOI, HTTPS journal URL, approved public PDF, licence and correction/withdrawal notice are optional. The Publications page reads published records and refreshes every 60 seconds without redeploying. Year comes from the publication date; search and filters derive from the records. Drafts remain unpublished. The local `publications` collection is used only when Sanity is disabled. Add approved articles to `news` with an ISO date, category, summary and paragraph array; `/news/[slug]`, related articles and the homepage update section activate automatically. Images and SEO metadata are modelled for later editorial expansion; optional project/news cover imagery is not currently rendered. Do not insert demonstration records into public collections.
 
 Only use institutionally approved public material. The source PDFs contain proposed objects, not proof that operations have started. The two proposed director names and titles come from the incorporation grounds; no qualifications or biographies have been inferred.
 
@@ -65,13 +65,13 @@ The endpoint validates on the server with Zod, checks origin and content type, r
 
 Import this repository into Vercel as a Next.js project; use `npm run build`, the default output and the Node.js runtime. Configure the official `NEXT_PUBLIC_SITE_URL` before the production build. Add contact variables only after delivery and privacy review. Redeploy after changing build-time public variables. No official domain has been assumed: absent this variable, robots disallows crawling, metadata requests no indexing, and the sitemap is empty. Next.js may warn about a missing metadata base in this mode. Each page has unique titles/descriptions; canonical URLs and the populated sitemap activate with the domain. Security headers are in `next.config.ts`. Existing unknown paths return the custom 404; there are no legacy URLs needing redirects yet.
 
-Follow [the production deployment guide](docs/DEPLOYMENT.md) to connect the public people directory to Sanity on Vercel. Configure Production and Preview environments separately, and preserve existing contact-service variables.
+Follow [the production deployment guide](docs/DEPLOYMENT.md) to connect the public directories to Sanity on Vercel. Configure Production and Preview environments separately, and preserve existing contact-service variables.
 
 ## Sanity and Supabase foundation
 
 Use the [foundation setup guide](docs/FOUNDATION_SETUP.md) to create the free projects, fill the ignored local environment file, apply the three ordered migrations and bootstrap the first administrator. Run `npm run foundation:check` to validate configuration without printing secrets and `npm run test:database` to execute the migration and access-policy tests locally. The separate Sanity Studio starts with `npm run studio:dev` once its public identifiers are configured.
 
-See the [platform architecture](docs/PLATFORM_ARCHITECTURE.md) for data ownership and workflows, and the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for subsequent delivery phases. Cloud migrations and hosted Auth/Storage smoke tests are required for each new Supabase project. Our People and Research Projects have public Sanity adapters; the other collections are subsequent phases.
+See the [platform architecture](docs/PLATFORM_ARCHITECTURE.md) for data ownership and workflows, and the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for subsequent delivery phases. Cloud migrations and hosted Auth/Storage smoke tests are required for each new Supabase project. Our People, Research Projects and Publications have public Sanity adapters; the other collections are subsequent phases.
 
 ## Verification
 
