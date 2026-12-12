@@ -8,7 +8,7 @@ export const navigation: NavigationItem[] = [
     {label:'This is NORTH',href:'/about',description:'Learn about our founding purpose and proposed institutional direction.'},
     {label:'Our Impact',href:'/about/our-impact',description:'Explore the public-benefit outcomes NORTH intends to support through research and health.'},
     {label:'Our Focus Area',href:'/about/our-focus-area',description:'Discover our proposed clinical, biomedical and public-health research priorities.'},
-    {label:'Our Peoples',href:'/about/our-peoples',description:'Meet our proposed leadership and understand our approach to responsible stewardship.'},
+    {label:'Our People',href:'/about/our-peoples',description:'Meet our proposed leadership and understand our approach to responsible stewardship.'},
     {label:'Join board',href:'/about/join-board',description:'Institutional enquiries about NORTH’s proposed governance and future participation.'},
     {label:'Contact us',href:'/contact',description:'Information about institutional, research and academic enquiries.'},
   ]},
