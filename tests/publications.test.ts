@@ -70,3 +70,8 @@ test('duplicate slugs cannot create duplicate cards, and invalid optional DOI do
   assert.equal(result.length, 1);
   assert.equal(result[0].doi, undefined);
 });
+
+test('related project links retain published titles and omit missing or unsafe references', () => {
+  const [result]=normalize([paper({projects:[null,{slug:{current:'../private'},title:'Unsafe'},{slug:{current:'approved-project'},title:'Approved project'}]})]);
+  assert.deepEqual(result.projects,[{slug:'approved-project',title:'Approved project'}]);
+});

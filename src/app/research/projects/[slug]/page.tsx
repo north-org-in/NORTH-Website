@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { PageHero, Section, StatusIndicator } from '@/components/layout';
 import { PublicationItem } from '@/components/cards';
 import { ProjectBody } from '@/components/project-body';
-import { getPublications, getResearchAreas } from '@/lib/content';
+import { getResearchAreas } from '@/lib/sanity/content';
+import { getPublicationDirectory } from '@/lib/sanity/publications';
 import { getResearchProject } from '@/lib/sanity/research-projects';
 import { formatProjectDate, PROJECT_STATUS_LABELS } from '@/lib/content/research-projects';
 import { pageMetadata } from '@/lib/metadata';
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Project({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = await publishedProject(slug);
-  const areaTitle = project.areaTitle || getResearchAreas().find(area => area.slug === project.area)?.title;
+  const [areas,publications]=await Promise.all([getResearchAreas(),getPublicationDirectory()]);
+  const areaTitle = project.areaTitle || areas.records.find(area => area.slug === project.area)?.title;
   return <>
     <PageHero eyebrow="Research projects" title={project.title} description={project.summary}><StatusIndicator>{PROJECT_STATUS_LABELS[project.status]}</StatusIndicator></PageHero>
     <Section><div className="editorial-grid">
@@ -45,7 +47,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       </div>
       <div className="prose"><h2>Project information</h2>
         {project.body?.length ? <ProjectBody body={project.body} /> : project.description ? <p>{project.description}</p> : <p>Further project information will be shared here when available.</p>}
-        {getPublications().filter(publication => project.publications.includes(publication.slug)).map(publication => <PublicationItem key={publication.slug} publication={publication} />)}
+        {publications.records.filter(publication => project.publications.includes(publication.slug) || publication.projects?.some(project=>project.slug===slug)).map(publication => <PublicationItem key={publication.slug} publication={publication} />)}
       </div>
     </div></Section>
   </>;

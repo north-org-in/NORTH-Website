@@ -1,3 +1,7 @@
+# Sanity publishing
+
+The live community page now reads **Community initiative stories** from Sanity. Use the [Sanity publishing guide](SANITY_CONTENT.md) for confirmed dates, status, venue, body text, approved photographs and captions. The local format below is retained only for deployments with Sanity disabled.
+
 # Adding community initiatives and photographs
 
 The page lives at `/programmes/community-initiatives`, under Programmes in the desktop navigation and directly in the mobile menu. It is also linked from the Programmes overview, Community Health & Outreach page, footer and sitemap.

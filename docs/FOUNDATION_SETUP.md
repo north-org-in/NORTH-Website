@@ -1,6 +1,6 @@
 # NORTH foundation setup
 
-The foundation is implemented in the repository. Each deployment must configure its Sanity and Supabase projects using the steps below. Our People, Research Projects and Publications read published Sanity content when that integration is enabled; other public sections continue using their existing local content until their CMS adapters are implemented.
+The foundation is implemented in the repository. Each deployment must configure its Sanity and Supabase projects using the steps below. All nine Studio content types read published Sanity content when that integration is enabled. See [Sanity content publishing](SANITY_CONTENT.md) for the complete website mapping and editorial workflow.
 
 ## What is ready
 
@@ -125,7 +125,7 @@ Never upload private manuscripts or photographs awaiting public-release approval
 
 ## Enable and smoke test
 
-After migrations and administrator bootstrap, set `NORTH_SUPABASE_ENABLED=true` locally and restart Next.js. Set `NORTH_SANITY_ENABLED=true` after the Sanity project and keys are correct. Run the configuration check again. With Sanity enabled, Our People, Research Projects and Publications read published cloud content. Other sections retain their local getters until their CMS adapters are implemented.
+After migrations and administrator bootstrap, set `NORTH_SUPABASE_ENABLED=true` locally and restart Next.js. Set `NORTH_SANITY_ENABLED=true` after the Sanity project and keys are correct. Run the configuration check again. With Sanity enabled, all nine public Studio sections read published cloud content. Research/Programme defaults remain available until replaced by published documents with matching slugs. Operational registration, review and email campaign workflows remain separate.
 
 Before production deployment, test real hosted Auth and Storage with controlled accounts: anonymous, researcher A, researcher B, assigned coordinator and editor. Confirm cross-user denial, role assignment restrictions, file MIME/size enforcement, signed download links and cookie rotation. The automated embedded PostgreSQL tests execute migrations and RLS, but they do not replace these hosted API checks or a multi-connection load test.
 

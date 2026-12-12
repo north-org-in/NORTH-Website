@@ -18,7 +18,7 @@ export const getPublicationDirectory = cache(async (): Promise<{
     const records = await createPublishedSanityClient().withConfig({ useCdn: false, timeout: 8000, maxRetries: 0 })
       .fetch<unknown>(`*[_type == "publication" && !(_id in path("drafts.**")) && !(_id in path("versions.**"))] | order(publishedAt desc, title asc) {
         _id, _type, title, slug, abstract, authors, publishedAt, outputType, journal, doi, externalUrl, licence, notice,
-        "area": area->{title, slug}, "pdf": approvedPdf.asset->{url, mimeType}
+        "projects": projects[]->{slug,title}, "area": area->{title, slug}, "pdf": approvedPdf.asset->{url, mimeType}
       }`, {}, { next: { revalidate: 60, tags: ['north-publications'] } });
     return { status: 'ready', records: normalizePublications(records, config.projectId, config.dataset) };
   } catch {

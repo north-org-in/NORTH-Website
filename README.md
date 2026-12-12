@@ -33,11 +33,13 @@ To preview from another device on the same Wi-Fi, run `npm run dev:lan` and open
 - `src/lib/validation`: shared Zod validation.
 - `src/app/globals.css`: CSS variables, Tailwind integration, responsive layout and reduced-motion rules.
 
-Server components are the default. Dependencies are locked in `package-lock.json`. The Sanity and Supabase foundation includes provider adapters, database migrations, access controls and private file policies. Our People, Research Projects and Publications read published Sanity content when configured; other public sections retain their local content. The researcher portal and operations dashboard are later implementation phases.
+Server components are the default. Dependencies are locked in `package-lock.json`. The Sanity and Supabase foundation includes provider adapters, database migrations, access controls and private file policies. All nine Studio content types connect to the public website when Sanity is configured. See [the publishing guide](docs/SANITY_CONTENT.md) for destinations, required fields and fallback behaviour. The researcher portal and operations dashboard are later implementation phases.
 
 ## Content editing
 
-Edit organisation information and verification requirements in `src/content/institution.ts`. Keep unresolved contact details null until approved. Edit research priorities in `src/content/research.ts`; each unique slug automatically creates `/research/areas/[slug]`. Edit proposed programmes in `src/content/programmes.ts`; their details use `/programmes/[slug]`.
+Use the [Sanity publishing guide](docs/SANITY_CONTENT.md) to manage all nine public content sections, community photographs and site settings. The newsletter archive is `/newsletters`; additional public pages appear beneath `/pages`. Publishing an edition displays it on the website; email campaign delivery is a separate workflow.
+
+Publish organisation name, public email and description in Sanity **Site settings**. Other institutional/legal defaults and verification requirements remain in `src/content/institution.ts`. Keep unresolved contact details null until approved. Edit Research Areas and Programmes in Sanity. The files `src/content/research.ts` and `src/content/programmes.ts` provide existing defaults; a matching published slug replaces a default, while a new slug adds a page.
 
 Manage approved projects in Sanity Studio under **Published research projects**. Provide a title, generated slug, summary and project status, then publish. Body text supports formatting, lists and external journal links. Research area, investigators and dates are optional. Listings receive summaries only; full content is fetched on the detail page. New project URLs work after publication without another code deployment, and the directory, details and sitemap revalidate every 60 seconds. The local `projects` collection remains the fallback only when Sanity is disabled.
 
@@ -71,7 +73,7 @@ Follow [the production deployment guide](docs/DEPLOYMENT.md) to connect the publ
 
 Use the [foundation setup guide](docs/FOUNDATION_SETUP.md) to create the free projects, fill the ignored local environment file, apply the three ordered migrations and bootstrap the first administrator. Run `npm run foundation:check` to validate configuration without printing secrets and `npm run test:database` to execute the migration and access-policy tests locally. The separate Sanity Studio starts with `npm run studio:dev` once its public identifiers are configured.
 
-See the [platform architecture](docs/PLATFORM_ARCHITECTURE.md) for data ownership and workflows, and the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for subsequent delivery phases. Cloud migrations and hosted Auth/Storage smoke tests are required for each new Supabase project. Our People, Research Projects and Publications have public Sanity adapters; the other collections are subsequent phases.
+See the [platform architecture](docs/PLATFORM_ARCHITECTURE.md) for data ownership and workflows, and the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for subsequent delivery phases. Cloud migrations and hosted Auth/Storage smoke tests are required for each new Supabase project. All nine public Studio content types have published-only website adapters. Operational dashboards, campaign sending and private review workflows remain subsequent phases.
 
 ## Verification
 

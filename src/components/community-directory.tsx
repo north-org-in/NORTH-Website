@@ -1,6 +1,8 @@
 'use client';
 
 import Image from 'next/image';
+import { communityImageLoader } from '@/lib/content/community-images';
+import { ProjectBody } from './project-body';
 import { useRef, useState } from 'react';
 import { CalendarDays, MapPin, Images, Search, Users, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { CommunityInitiative } from '@/types/content';
@@ -11,14 +13,14 @@ const statusLabels = {ongoing:'Ongoing', upcoming:'Upcoming', completed:'Complet
 
 function InitiativeCard({initiative}: {initiative: CommunityInitiative}) {
   return <article className="community-card" id={`initiative-${initiative.slug}`}>
-    {initiative.cover && <div className="community-cover"><Image src={initiative.cover.src} alt={initiative.cover.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"/></div>}
+    {initiative.cover && <figure style={{margin:0}}><div className="community-cover"><Image loader={initiative.cover.src.startsWith('https://cdn.sanity.io/images/')?communityImageLoader:undefined} src={initiative.cover.src} alt={initiative.cover.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"/></div>{initiative.cover.caption&&<figcaption style={{padding:'12px 24px 0',fontSize:'.8rem'}}>{initiative.cover.caption}</figcaption>}</figure>}
     <div className="community-card-body">
       <div className="community-card-meta"><span className="eyebrow">{initiative.category}</span><StatusIndicator>{statusLabels[initiative.status]}</StatusIndicator></div>
       <h3>{initiative.title}</h3>
       <div className="community-metadata"><span><CalendarDays size={16} aria-hidden="true"/><time dateTime={initiative.startDate}>{formatCommunityDate(initiative.startDate)}</time>{initiative.endDate && <> – <time dateTime={initiative.endDate}>{formatCommunityDate(initiative.endDate)}</time></>}</span>{initiative.location && <span><MapPin size={16} aria-hidden="true"/>{initiative.location}</span>}</div>
       <p>{initiative.summary}</p>
-      {(initiative.description.length > 0 || initiative.updates?.length || initiative.resources?.length) ? <details className="community-details"><summary>Read activity details</summary>
-        {initiative.description.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      {(initiative.body?.length || initiative.description.length > 0 || initiative.updates?.length || initiative.resources?.length) ? <details className="community-details"><summary>Read activity details</summary>
+        {initiative.body?.length?<ProjectBody body={initiative.body}/>:initiative.description.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         {!!initiative.updates?.length && <div className="community-updates"><h4>Latest updates</h4>{initiative.updates.toSorted((a,b) => b.date.localeCompare(a.date)).map((update,index) => <article key={index}><time dateTime={update.date}>{formatCommunityDate(update.date)}</time><h5>{update.title}</h5><p>{update.text}</p></article>)}</div>}
         {!!initiative.resources?.length && <ul className="community-resources">{initiative.resources.map(resource => <li key={resource.url}><a className="text-link" href={resource.url}>{resource.title}</a></li>)}</ul>}
       </details> : null}
@@ -78,14 +80,14 @@ export function CommunityDirectory({records}: {records: CommunityInitiative[]}) 
     </Section>
     <Section className="surface community-gallery-section" id="community-gallery">
       <SectionHeading eyebrow="From the community" title="Moments from our initiatives." description="Photographs, captions and stories from published community activities."/>
-      {photos.length ? <div className="community-gallery">{photos.map(item => <figure key={item.key}><button type="button" className="community-photo-button" aria-label={`Enlarge photo: ${item.alt}`} aria-haspopup="dialog" onClick={() => openPhoto(item.key)}><Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"/></button><figcaption><span>{item.initiative}</span>{item.caption && <p>{item.caption}</p>}{item.credit && <small>{item.credit}</small>}</figcaption></figure>)}</div> : <div className="community-empty community-gallery-empty"><Images size={28} strokeWidth={1.4} aria-hidden="true"/><div><h3>{hasFilters ? 'No photographs for this selection.' : 'Photographs will be shared with activity updates.'}</h3><p>{hasFilters ? 'Choose another topic or clear your filters to browse all available photographs.' : 'This gallery will bring together images and captions from confirmed community initiatives.'}</p></div></div>}
+      {photos.length ? <div className="community-gallery">{photos.map(item => <figure key={item.key}><button type="button" className="community-photo-button" aria-label={`Enlarge photo: ${item.alt}`} aria-haspopup="dialog" onClick={() => openPhoto(item.key)}><Image loader={item.src.startsWith('https://cdn.sanity.io/images/')?communityImageLoader:undefined} src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"/></button><figcaption><span>{item.initiative}</span>{item.caption && <p>{item.caption}</p>}{item.credit && <small>{item.credit}</small>}</figcaption></figure>)}</div> : <div className="community-empty community-gallery-empty"><Images size={28} strokeWidth={1.4} aria-hidden="true"/><div><h3>{hasFilters ? 'No photographs for this selection.' : 'Photographs will be shared with activity updates.'}</h3><p>{hasFilters ? 'Choose another topic or clear your filters to browse all available photographs.' : 'This gallery will bring together images and captions from confirmed community initiatives.'}</p></div></div>}
     </Section>
     <dialog ref={dialog} className="community-lightbox" aria-labelledby="community-photo-title" onClose={() => setSelectedPhoto(null)} onClick={event => {if (event.target === event.currentTarget) dialog.current?.close();}} onKeyDown={event => {
       if (event.key === 'ArrowRight') {event.preventDefault();movePhoto(1);}
       if (event.key === 'ArrowLeft') {event.preventDefault();movePhoto(-1);}
     }}>
       <div className="community-lightbox-heading"><h2 id="community-photo-title">{photo?.initiative || 'Community photograph'}</h2><button type="button" aria-label="Close photograph" onClick={() => dialog.current?.close()}><X size={22}/></button></div>
-      {photo && <><div className="community-lightbox-image"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1100px) 95vw, 1100px"/></div><div className="community-lightbox-caption"><p>{photo.caption || photo.alt}</p>{photo.credit && <small>{photo.credit}</small>}</div><div className="community-lightbox-controls"><button type="button" aria-label="Previous photograph" disabled={photos.length < 2} onClick={() => movePhoto(-1)}><ChevronLeft size={20}/></button><span aria-live="polite">{photoIndex + 1} of {photos.length}</span><button type="button" aria-label="Next photograph" disabled={photos.length < 2} onClick={() => movePhoto(1)}><ChevronRight size={20}/></button></div></>}
+      {photo && <><div className="community-lightbox-image"><Image loader={photo.src.startsWith('https://cdn.sanity.io/images/')?communityImageLoader:undefined} src={photo.src} alt={photo.alt} fill sizes="(max-width: 1100px) 95vw, 1100px"/></div><div className="community-lightbox-caption"><p>{photo.caption || photo.alt}</p>{photo.credit && <small>{photo.credit}</small>}</div><div className="community-lightbox-controls"><button type="button" aria-label="Previous photograph" disabled={photos.length < 2} onClick={() => movePhoto(-1)}><ChevronLeft size={20}/></button><span aria-live="polite">{photoIndex + 1} of {photos.length}</span><button type="button" aria-label="Next photograph" disabled={photos.length < 2} onClick={() => movePhoto(1)}><ChevronRight size={20}/></button></div></>}
     </dialog>
   </>;
 }

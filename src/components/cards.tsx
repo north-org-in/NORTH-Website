@@ -26,6 +26,7 @@ export function PublicationItem({publication:p}:{publication:Publication}){
   {p.notice&&<p className={publicationStyles.notice}><strong>Publication notice: </strong>{p.notice}</p>}
   <p className={publicationStyles.abstract}>{p.abstract}</p>
   {p.licence&&<p>Licence: {p.licence}</p>}
+  {p.projects?.length ? <p>Related projects: {p.projects.map((project,index)=><span key={project.slug}>{index>0?', ':''}<Link className="text-link" href={`/research/projects/${project.slug}`}>{project.title}</Link></span>)}</p> : null}
   <div className={publicationStyles.links}>
    {p.doi&&<a className="text-link" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">Read publication at DOI</a>}
    {!p.doi&&p.url&&<a className="text-link" href={p.url} target="_blank" rel="noopener noreferrer">Read journal article</a>}

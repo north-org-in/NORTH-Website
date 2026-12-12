@@ -21,7 +21,7 @@ export const schemaTypes = [
       body(), publicImage('portrait'),
       defineField({ name: 'publicEmail', type: 'string', description: 'Only an approved public contact address.', validation: rule => rule.email() }),
       defineField({ name: 'memberships', title: 'Team categories', type: 'array',
-        description: 'Choose at least one category so this profile appears in Our Peoples. Publish the profile when it is approved for the website.',
+        description: 'Choose at least one category so this profile appears in Our People. Publish the profile when it is approved for the website.',
         validation: rule => rule.required().min(1).max(4).custom(value => {
           if (!Array.isArray(value)) return true;
           const groups = value.map(item => (item as { group?: string })?.group).filter(Boolean);
@@ -47,7 +47,8 @@ export const schemaTypes = [
     ],
   }),
   defineType({
-    name: 'programme', title: 'Programmes', type: 'document', fields: [title(), slug(), summary(), body(),
+    name: 'programme', title: 'Programmes', type: 'document', fields: [title(),
+      defineField({name:'slug',type:'slug',options:{source:'title',maxLength:100},validation:rule=>rule.required().custom(value=>value?.current==='community-initiatives'?'This slug is reserved for the Community Initiatives directory. Choose another slug.':true)}), summary(), body(),
       defineField({ name: 'status', type: 'string', options: { list: ['proposed','active'] }, initialValue: 'proposed', validation: rule => rule.required() }),
       defineField({ name: 'objectives', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
     ],
@@ -85,7 +86,11 @@ export const schemaTypes = [
   defineType({
     name: 'communityInitiative', title: 'Community initiative stories', type: 'document',
     fields: [title(), slug(), summary(), body(),
-      defineField({ name: 'campId', type: 'string', description: 'Supabase camp UUID. Dates, venue and registration capacity are managed in the camp dashboard.' }),
+      defineField({ name: 'campId', type: 'string', description: 'Optional internal Supabase camp UUID for a future registration link. Never enter participant details here.' }),
+      defineField({ name: 'status', type: 'string', options: {list:['upcoming','ongoing','completed']}, validation: rule=>rule.required() }),
+      defineField({ name: 'startDate', type: 'date', description: 'Confirmed public activity date.', validation: rule=>rule.required() }),
+      defineField({ name: 'endDate', type: 'date', validation: rule=>rule.min(rule.valueOfField('startDate')) }),
+      defineField({ name: 'location', type: 'string', description: 'Approved public venue or locality; never a participant address.', validation: rule=>rule.max(300) }),
       defineField({ name: 'category', type: 'string' }), publicImage('cover'),
       defineField({ name: 'gallery', type: 'array', of: [defineArrayMember({
         type: 'image', options: { hotspot: true }, fields: [
@@ -97,7 +102,7 @@ export const schemaTypes = [
   }),
   defineType({
     name: 'newsletterIssue', title: 'Newsletter editions', type: 'document',
-    description: 'Public edition content only. Subscriber addresses and campaign approvals stay in Supabase.',
+    description: 'Publishes to /newsletters and the homepage archive links. This does not send emails. Subscriber addresses and campaign approvals stay in Supabase.',
     fields: [title(), slug(),
       defineField({ name: 'subject', type: 'string', validation: rule => rule.required().max(200) }),
       defineField({ name: 'previewText', type: 'string', validation: rule => rule.max(250) }),
@@ -106,6 +111,7 @@ export const schemaTypes = [
   }),
   defineType({
     name: 'page', title: 'Public pages', type: 'document', fields: [title(), slug(), summary(), body()],
+    description: 'Publishes an additional public page at /pages/your-slug, listed in the Public pages directory. Existing designed website pages are kept separately.',
   }),
   defineType({
     name: 'siteSettings', title: 'Site settings', type: 'document', fields: [
@@ -113,5 +119,6 @@ export const schemaTypes = [
       defineField({ name: 'publicEmail', type: 'string', validation: rule => rule.email() }),
       defineField({ name: 'description', type: 'text', validation: rule => rule.max(1000) }),
     ],
+    description: 'Publish organisation name, public contact email and website description. Maintain one settings document; the most recently updated published document is used.',
   }),
 ];

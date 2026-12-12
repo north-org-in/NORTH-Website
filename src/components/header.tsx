@@ -7,12 +7,12 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 import { navigation, type DesktopMenuKey } from '@/content/navigation';
 import styles from './header.module.css';
 
-export function SiteHeader() {
+export function SiteHeader({organisationName='Northern Organisation for Research, Therapeutics & Health'}:{organisationName?:string}) {
   const path = usePathname();
-  return <HeaderNavigation key={path} path={path}/>;
+  return <HeaderNavigation key={path} path={path} organisationName={organisationName}/>;
 }
 
-function HeaderNavigation({path}: {path: string}) {
+function HeaderNavigation({path,organisationName}: {path: string;organisationName:string}) {
   const [menu, setMenu] = useState<DesktopMenuKey | 'mobile' | null>(null);
   const header = useRef<HTMLElement>(null);
   const triggers = useRef<Partial<Record<DesktopMenuKey, HTMLButtonElement | null>>>({});
@@ -85,7 +85,7 @@ function HeaderNavigation({path}: {path: string}) {
       if (event.target instanceof Element && event.target.closest('a')) close();
     }}>
     <div className={styles.utility}><div className="container">
-      <span>Northern Organisation for Research, Therapeutics & Health</span>
+      <span>{organisationName}</span>
       <span>Science in the service of society</span>
     </div></div>
     <div className={`container ${styles.main}`}>

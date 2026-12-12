@@ -42,6 +42,10 @@ export function normalizePublications(input: unknown, projectId: string, dataset
     records.push({
       slug, title, abstract, authors, type, journal: text(record.journal), year: Number(publishedAt.slice(0, 4)),
       area: text(object(area.slug).current), areaTitle: text(area.title) || undefined,
+      projects: Array.isArray(record.projects) ? record.projects.flatMap(project=>{
+        const slug=text(object(object(project).slug).current),title=text(object(project).title);
+        return /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,199}$/.test(slug)&&title ? [{slug,title}] : [];
+      }) : [],
       doi: publicationDoi(record.doi), url: publicationUrl(record.externalUrl), approvedPdfUrl,
       licence: text(record.licence) || undefined, notice: text(record.notice) || undefined,
     });

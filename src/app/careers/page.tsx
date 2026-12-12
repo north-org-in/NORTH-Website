@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { PageHero, Section, SectionHeading } from '@/components/layout';
-import { institution } from '@/content/institution';
+import { getSiteSettings } from '@/lib/sanity/content';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata('Careers', 'Explore future opportunities to contribute to research, technology and community health at NORTH.', '/careers');
 
-export default function Careers() {
+export default async function Careers() {
+  const institution=await getSiteSettings();
   return <>
     <PageHero eyebrow="Careers" title="Bring your curiosity. Contribute with purpose." description="Discover opportunities to contribute to NORTH’s purpose through scientific enquiry, technology and better health for communities." />
     <Section>

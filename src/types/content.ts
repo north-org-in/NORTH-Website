@@ -1,10 +1,10 @@
 export type SEO = { title?: string; description?: string };
-export type ResearchArea = {slug:string;title:string;shortTitle:string;summary:string;description:string;objectives:string[];icon:'microscope'|'people'|'flask'|'scan'|'heart'|'network';source:string};
+export type ResearchArea = {slug:string;title:string;shortTitle:string;summary:string;description:string;body?:import('@portabletext/react').PortableTextBlock[];objectives:string[];icon:'microscope'|'people'|'flask'|'scan'|'heart'|'network';source:string};
 export type ResearchProject = {slug:string;title:string;summary:string;description:string;area:string;status:'planned'|'active'|'completed'|'withdrawn';investigator?:string;investigators?:string[];collaborators?:string[];startDate?:string;endDate?:string;areaTitle?:string;body?:import('@portabletext/react').PortableTextBlock[];publications:string[];image?:string;seo?:SEO};
 export type ResearchProjectSummary = Pick<ResearchProject, 'slug' | 'title' | 'summary' | 'status'>;
-export type Publication = {slug:string;title:string;authors:string[];abstract:string;journal:string;year:number;doi?:string;url?:string;area:string;areaTitle?:string;type:string;approvedPdfUrl?:string;licence?:string;notice?:string};
+export type Publication = {slug:string;title:string;authors:string[];abstract:string;journal:string;year:number;doi?:string;url?:string;area:string;areaTitle?:string;type:string;approvedPdfUrl?:string;projects?:{slug:string;title:string}[];licence?:string;notice?:string};
 export type NewsArticle = {slug:string;title:string;date:string;category:string;summary:string;body:string[];image?:string;seo?:SEO};
-export type Programme = {slug:string;title:string;summary:string;description:string;objectives:string[];status:'proposed'|'active';source:string};
+export type Programme = {slug:string;title:string;summary:string;description:string;body?:import('@portabletext/react').PortableTextBlock[];objectives:string[];status:'proposed'|'active';source:string};
 export type LeadershipProfile = {name:string;role:string;email?:string;biography?:string;credentials?:string[];source:string};
 export type InstitutionalDocument = {title:string;url:string;date?:string;status:'draft'|'approved';summary:string};
 export type Collaboration = {title:string;institution:string;summary:string;status:'proposed'|'formalised';url?:string};
@@ -20,6 +20,7 @@ export type CommunityInitiative = {
   title: string;
   summary: string;
   description: string[];
+  body?: import('@portabletext/react').PortableTextBlock[];
   category: string;
   status: 'upcoming' | 'ongoing' | 'completed';
   startDate: string;
@@ -31,3 +32,6 @@ export type CommunityInitiative = {
   resources?: {title: string; url: string}[];
   published: boolean;
 };
+export type PublicPage = {slug:string;title:string;summary:string;body:import('@portabletext/react').PortableTextBlock[]};
+export type NewsletterIssue = PublicPage & {subject:string;previewText:string;issueDate:string};
+export type SiteSettings = {organisationName:string;publicEmail:string;description:string};
