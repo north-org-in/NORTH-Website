@@ -1,6 +1,6 @@
 # NORTH foundation setup
 
-The foundation is implemented in the repository. Each deployment must configure its Sanity and Supabase projects using the steps below. Our Peoples reads published Sanity profiles when that integration is enabled; other public sections continue using their existing local content until their CMS adapters are implemented.
+The foundation is implemented in the repository. Each deployment must configure its Sanity and Supabase projects using the steps below. Our People and Research Projects read published Sanity content when that integration is enabled; other public sections continue using their existing local content until their CMS adapters are implemented.
 
 ## What is ready
 
@@ -96,6 +96,12 @@ Upload an approved portrait, add its image description, and use Sanity's crop/ho
 The page and public data request revalidate every 60 seconds. Following publication, allow a revalidation cycle and refresh the page. There is no draft-preview or publish webhook in this phase. Category selection keeps the same short page URL.
 
 With Sanity enabled, an empty published collection shows an empty directory, and a failed fetch shows an availability message. The previous approved local profile is used only when the Sanity integration is disabled. No write token or private Supabase information is used for public directory requests.
+
+### Research projects
+
+`/research/projects`, its detail pages and the sitemap read published `researchProject` documents. A title, generated slug, summary and status are required. The published version appears even while newer draft edits are pending; private drafts and release versions are excluded. Body text keeps supported formatting and safe HTTP(S) links. Optional published investigator references, research area and dates are displayed without inferring a principal investigator.
+
+Only summary fields are sent to the client-side search/filter directory. Each detail page fetches its own full body. Slugs are resolved on demand, including projects first published after deployment. Unknown and unpublished slugs return 404, while provider failures are reported as availability errors. Directory data, project pages and sitemap revalidate every 60 seconds.
 
 ### Open the Studio
 

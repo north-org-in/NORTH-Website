@@ -1,10 +1,52 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PageHero,Section,StatusIndicator } from '@/components/layout';
+import { PageHero, Section, StatusIndicator } from '@/components/layout';
 import { PublicationItem } from '@/components/cards';
-import { getResearchProjects,getPublications,getResearchAreas } from '@/lib/content';
+import { ProjectBody } from '@/components/project-body';
+import { getPublications, getResearchAreas } from '@/lib/content';
+import { getResearchProject } from '@/lib/sanity/research-projects';
+import { formatProjectDate, PROJECT_STATUS_LABELS } from '@/lib/content/research-projects';
 import { pageMetadata } from '@/lib/metadata';
-// Unknown slugs must return a real 404 before streaming the loading boundary.
-export const dynamicParams = false;
-export const generateStaticParams=()=>getResearchProjects().map(({slug})=>({slug}));
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=getResearchProjects().find(p=>p.slug===slug);return p?pageMetadata(p.seo?.title||p.title,p.seo?.description||p.summary,`/research/projects/${slug}`):{}}
-export default async function Project({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=getResearchProjects().find(p=>p.slug===slug);if(!p)notFound();return <><PageHero eyebrow="Research projects" title={p.title} description={p.summary}><StatusIndicator>{p.status}</StatusIndicator></PageHero><Section><div className="editorial-grid"><div><p className="eyebrow">Project details</p><p>{getResearchAreas().find(a=>a.slug===p.area)?.title}</p>{p.investigator&&<p>Principal investigator: {p.investigator}</p>}{p.startDate&&<p>Start date: <time dateTime={p.startDate}>{p.startDate}</time></p>}{p.collaborators?.length? <p>Collaborators: {p.collaborators.join(', ')}</p>:null}</div><div className="prose"><h2>Scientific scope</h2><p>{p.description}</p>{getPublications().filter(x=>p.publications.includes(x.slug)).map(x=><PublicationItem key={x.slug} publication={x}/>)}</div></div></Section></>}
+
+// Generate published slugs on demand, including projects added after deployment.
+export const dynamic = 'force-static';
+export const dynamicParams = true;
+export const revalidate = 60;
+export const generateStaticParams = () => [];
+
+async function publishedProject(slug: string) {
+  const result = await getResearchProject(slug);
+  if (result.status === 'unavailable') throw new Error('Research project information is temporarily unavailable.');
+  if (!result.project) notFound();
+  return result.project;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = await publishedProject(slug);
+  return pageMetadata(project.seo?.title || project.title, project.seo?.description || project.summary, `/research/projects/${slug}`);
+}
+
+export default async function Project({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = await publishedProject(slug);
+  const areaTitle = project.areaTitle || getResearchAreas().find(area => area.slug === project.area)?.title;
+  return <>
+    <PageHero eyebrow="Research projects" title={project.title} description={project.summary}><StatusIndicator>{PROJECT_STATUS_LABELS[project.status]}</StatusIndicator></PageHero>
+    <Section><div className="editorial-grid">
+      <div><p className="eyebrow">Project details</p>
+        {areaTitle && <p>{areaTitle}</p>}
+        {project.investigators?.length ? <><h2>Investigators</h2><ul>{project.investigators.map(name => <li key={name}>{name}</li>)}</ul></> : null}
+        {project.investigator && <p>Principal investigator: {project.investigator}</p>}
+        {project.startDate && <p>Start date: <time dateTime={project.startDate}>{formatProjectDate(project.startDate)}</time></p>}
+        {project.endDate && <p>End date: <time dateTime={project.endDate}>{formatProjectDate(project.endDate)}</time></p>}
+        {project.collaborators?.length ? <p>Collaborators: {project.collaborators.join(', ')}</p> : null}
+        <Link className="text-link" href="/research/projects">All research projects</Link>
+      </div>
+      <div className="prose"><h2>Project information</h2>
+        {project.body?.length ? <ProjectBody body={project.body} /> : project.description ? <p>{project.description}</p> : <p>Further project information will be shared here when available.</p>}
+        {getPublications().filter(publication => project.publications.includes(publication.slug)).map(publication => <PublicationItem key={publication.slug} publication={publication} />)}
+      </div>
+    </div></Section>
+  </>;
+}

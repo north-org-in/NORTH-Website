@@ -1,0 +1,5 @@
+.content { overflow-wrap: anywhere; }
+.content a { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+.content a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.content li { margin-block: 8px; }
+.content blockquote { margin-inline: 0; padding-left: 22px; border-left: 3px solid var(--accent); }
