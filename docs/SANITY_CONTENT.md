@@ -12,7 +12,7 @@ All nine Studio content types have public website connections. Public reads use 
 | Published research projects | `/research/projects`, `/research/projects/{slug}` | Title, slug, summary, status |
 | Approved publications | `/research/publications`, related project pages | Title, slug, abstract, authors, publication date, output type |
 | Community initiative stories | `/programmes/community-initiatives`, activity filters and photo gallery | Title, slug, summary, activity status, confirmed start date |
-| Newsletter editions | `/newsletters`, `/newsletters/{slug}`, latest three homepage editions | Title, slug, subject, issue date |
+| Newsletter editions | `/newsletters`, `/newsletters/{slug}`; homepage links to the archive | Title, slug, subject, issue date |
 | Public pages | `/pages`, `/pages/{slug}` | Title, slug, summary |
 | Site settings | Header organisation name, footer organisation/contact details, About description, homepage metadata, public contact links | Organisation name; optional public email and description |
 
@@ -43,7 +43,7 @@ These are public editorial activity details. Camp registration, capacity, partic
 
 ## Newsletter publishing and settings
 
-Publishing an edition makes it readable in the archive and links it from the homepage. Subject, preview text, issue date and body are shown; optional preview text falls back to the subject. This does not send a subscriber campaign or collect payments. The existing request-updates button opens an email draft to the office address configured in Site Settings.
+Publishing an edition makes it readable in the archive. The homepage Browse Newsletter button links to that archive; individual edition cards appear on the newsletter page. Subject, preview text, issue date and body are shown; optional preview text falls back to the subject. This does not send a subscriber campaign or collect payments.
 
 Maintain one Site Settings document. If multiple documents exist, the most recently updated published one is used. An absent or invalid optional email falls back to the existing office address. The organisation name is used in the utility header, footer and relevant public text. Description is used in site-level metadata and the About introduction. Other fixed legal and brand information remains in the existing institutional content file.
 
