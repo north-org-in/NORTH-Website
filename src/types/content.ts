@@ -33,5 +33,5 @@ export type CommunityInitiative = {
   published: boolean;
 };
 export type PublicPage = {slug:string;title:string;summary:string;body:import('@portabletext/react').PortableTextBlock[]};
-export type NewsletterIssue = PublicPage & {subject:string;previewText:string;issueDate:string};
+export type NewsletterIssue = PublicPage & {subject:string;previewText:string;issueDate:string;pdfDownloadUrl?:string};
 export type SiteSettings = {organisationName:string;publicEmail:string;description:string};

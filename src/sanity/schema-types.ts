@@ -107,6 +107,8 @@ export const schemaTypes = [
       defineField({ name: 'subject', type: 'string', validation: rule => rule.required().max(200) }),
       defineField({ name: 'previewText', type: 'string', validation: rule => rule.max(250) }),
       defineField({ name: 'issueDate', type: 'date', validation: rule => rule.required() }), body(),
+      defineField({name:'pdf',title:'Newsletter PDF',type:'file',options:{accept:'application/pdf',storeOriginalFilename:true},
+        description:'Upload the final newsletter PDF approved for public release, then Publish. The website will show Download PDF. Files are public by URL.'}),
     ],
   }),
   defineType({

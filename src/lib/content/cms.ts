@@ -1,5 +1,6 @@
 import { createImageUrlBuilder, type SanityImageSource } from '@sanity/image-url';
 import { isProjectSlug, normalizeProjectBody } from './research-projects.ts';
+import { newsletterPdfDownload } from './newsletter-pdf.ts';
 import type { CommunityInitiative, CommunityPhoto, NewsletterIssue, Programme, PublicPage, ResearchArea, SiteSettings } from '../../types/content.ts';
 
 export const record = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
@@ -45,12 +46,14 @@ export function normalizeProgrammes(input: unknown): Programme[] {
     return [{ ...page, status: row.status as Programme['status'], objectives: strings(row.objectives), description: '', source: 'Sanity' }];
   });
 }
-export function normalizeNewsletters(input: unknown): NewsletterIssue[] {
+export function normalizeNewsletters(input: unknown, config?:{projectId:string;dataset:string}): NewsletterIssue[] {
   const rows=rowsBySlug(input,'newsletterIssue');
   return normalizePages(input, 'newsletterIssue').flatMap(page => {
     const row = rows.get(page.slug)!;
     const issueDate = validDate(row.issueDate), subject = text(row.subject), previewText = text(row.previewText);
-    return issueDate && subject ? [{ ...page, summary: previewText || subject, subject, previewText, issueDate }] : [];
+    return issueDate && subject ? [{ ...page, summary: previewText || subject, subject, previewText, issueDate,
+      pdfDownloadUrl:config?newsletterPdfDownload(row.pdf,config,page.slug):undefined,
+    }] : [];
   }).sort((a, b) => b.issueDate.localeCompare(a.issueDate));
 }
 export function normalizeSettings(input: unknown): Partial<SiteSettings> {

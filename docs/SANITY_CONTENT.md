@@ -43,7 +43,15 @@ These are public editorial activity details. Camp registration, capacity, partic
 
 ## Newsletter publishing and settings
 
-Publishing an edition makes it readable in the archive. The homepage Browse Newsletter button links to that archive; individual edition cards appear on the newsletter page. Subject, preview text, issue date and body are shown; optional preview text falls back to the subject. This does not send a subscriber campaign or collect payments.
+Publishing an edition makes it visible in the archive. The homepage Browse Newsletter button links to that archive; individual edition cards appear on the newsletter page. Subject, preview text, issue date and body are shown; optional preview text falls back to the subject. This does not send a subscriber campaign or collect payments.
+
+To add a newsletter download:
+
+1. Open **Newsletter editions** in Studio and choose the edition.
+2. Find **Newsletter PDF**, upload the final `.pdf` (or select an existing PDF asset), and click **Publish**.
+3. Allow a 60-second refresh cycle and reload `/newsletters`. The card shows **Download PDF**; the edition detail page also has a download button.
+
+The download comes directly from Sanity's CDN with its `dl` parameter, which requests a file attachment named `north-{slug}.pdf`. The PDF is fetched only when the visitor clicks. A missing, removed or invalid PDF reference shows **PDF not yet available** on the archive card; it never creates a placeholder download link. Attaching or replacing a PDF requires publishing the edition again, not redeploying website code. The PDF field is optional so existing editions remain available before a file is attached. [Sanity file-download documentation](https://www.sanity.io/docs/studio/file-type)
 
 Maintain one Site Settings document. If multiple documents exist, the most recently updated published one is used. An absent or invalid optional email falls back to the existing office address. The organisation name is used in the utility header, footer and relevant public text. Description is used in site-level metadata and the About introduction. Other fixed legal and brand information remains in the existing institutional content file.
 

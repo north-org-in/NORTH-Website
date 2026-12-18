@@ -12,7 +12,7 @@ const fields: Record<ContentType,string> = {
   researchArea: 'title,slug,summary,body,shortTitle,icon,objectives',
   programme: 'title,slug,summary,body,status,objectives',
   communityInitiative: 'title,slug,summary,body,category,status,startDate,endDate,location,cover{asset,alt,caption,crop,hotspot},gallery[]{asset,alt,caption,crop,hotspot}',
-  newsletterIssue: 'title,slug,subject,previewText,issueDate,body',
+  newsletterIssue: 'title,slug,subject,previewText,issueDate,body,"pdf":pdf.asset->{url,mimeType}',
   page: 'title,slug,summary,body',
   siteSettings: 'organisationName,publicEmail,description',
 };
@@ -34,7 +34,7 @@ export const getCommunityStories = cache(async () => {
   const result=await read('communityInitiative');
   return {status:result.status,records:result.status==='local'?localCommunity():result.status==='ready'?normalizeCommunity(result.data,sanityPublicConfig(process.env)):[]};
 });
-export const getNewsletterIssues = cache(async () => {const result=await read('newsletterIssue');return {status:result.status,records:normalizeNewsletters(result.data)};});
+export const getNewsletterIssues = cache(async () => {const result=await read('newsletterIssue');return {status:result.status,records:normalizeNewsletters(result.data,result.status==='ready'?sanityPublicConfig(process.env):undefined)};});
 export const getPublicPages = cache(async () => {const result=await read('page');return {status:result.status,records:normalizePages(result.data)};});
 export const getSiteSettings = cache(async () => {
   const result=await read('siteSettings');

@@ -13,6 +13,7 @@ export default async function Newsletter({params}:{params:Promise<{slug:string}>
   const {slug}=await params;const issue=await getNewsletterIssue(slug);
   return <><PageHero eyebrow="NORTH Journal" title={issue.title} description={issue.summary}/><Section><div className="prose legal-prose">
     <p><time dateTime={issue.issueDate}>{formatCommunityDate(issue.issueDate)}</time></p>
+    {issue.pdfDownloadUrl&&<p><a className="button button-primary" href={issue.pdfDownloadUrl} download>Download PDF</a></p>}
     {issue.subject!==issue.summary&&<h2>{issue.subject}</h2>}
     <ProjectBody body={issue.body}/><Link className="text-link" href="/newsletters">All newsletter editions</Link>
   </div></Section></>;
