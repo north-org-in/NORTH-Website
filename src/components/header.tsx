@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -89,7 +90,11 @@ function HeaderNavigation({path,organisationName}: {path: string;organisationNam
       <span>Science in the service of society</span>
     </div></div>
     <div className={`container ${styles.main}`}>
-      <Link href="/" aria-label="NORTH home" className={styles.brand}>NORTH<span className={styles.brandMark}/></Link>
+      <Link href="/" aria-label="NORTH home" className={styles.brand}>
+        <Image className={styles.logo} src="/images/brand/north-emblem.png" alt="" width={60} height={60}
+          sizes="(max-width: 380px) 38px, (max-width: 700px) 44px, (max-width: 1000px) 48px, 60px" loading="eager"/>
+        <span className={styles.wordmark}>NORTH<span className={styles.brandMark}/></span>
+      </Link>
       <nav aria-label="Main navigation" className={styles.desktopNav}>
         {navigation.map(item => {
           const key = item.menu;
