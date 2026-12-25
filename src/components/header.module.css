@@ -10,8 +10,10 @@
 .main, .utility > div, .grid { width: min(calc(100% - 112px), 1320px); max-width: none; }
 .utility > div { display: flex; justify-content: space-between; gap: 24px; padding-block: 7px; }
 .main { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-main-height); }
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; line-height: 1; }
+.brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; line-height: 1; }
 .logo { display: block; width: var(--header-logo-size); height: var(--header-logo-size); flex-shrink: 0; object-fit: contain; }
+.wordmark { font-family: var(--font-manrope), sans-serif; font-size: 1.625rem; font-weight: 700; letter-spacing: -.035em; color: #030194; white-space: nowrap; }
+.brandDot { color: #00ffff; }
 .desktopNav { display: flex; align-items: center; gap: 21px; font-size: .875rem; }
 .desktopNav > a, .group > a { position: relative; padding-block: 30px; white-space: nowrap; }
 .desktopNav > a:hover, .group > a:hover { color: #030194; text-decoration: underline; text-decoration-color: #00ffff; text-underline-offset: 12px; }
@@ -36,8 +38,10 @@
 .mobileNav { display: none; }
 @media (max-width: 1200px) {
   .main, .utility > div, .grid { width: calc(100% - 64px); }
-  .desktopNav { gap: 12px; font-size: .78rem; }
-  .main { gap: 16px; }
+  .desktopNav { gap: 10px; font-size: .78rem; }
+  .main { gap: 12px; }
+  .brand { gap: 10px; }
+  .wordmark { font-size: 1.375rem; }
   .megaPanel { padding-block: 36px; }
   .grid { gap: 34px; }
 }
@@ -64,9 +68,13 @@
 }
 @media (max-width: 700px) {
   .main, .utility > div { width: calc(100% - 40px); }
+  .brand { gap: 8px; }
+  .wordmark { font-size: 1.125rem; }
   .mobileNav { padding-inline: 20px; }
 }
 @media (max-width: 380px) {
-  .main { gap: 8px; }
-  .contact { padding-inline: 10px; font-size: .7rem; }
+  .main { gap: 6px; }
+  .brand { gap: 6px; }
+  .wordmark { font-size: .875rem; }
+  .contact { padding-inline: 8px; font-size: .7rem; }
 }
