@@ -91,9 +91,8 @@ function HeaderNavigation({path,organisationName}: {path: string;organisationNam
     </div></div>
     <div className={`container ${styles.main}`}>
       <Link href="/" aria-label="NORTH home" className={styles.brand}>
-        <Image className={styles.logo} src="/images/brand/north-emblem.png" alt="" width={60} height={60}
-          sizes="(max-width: 380px) 38px, (max-width: 700px) 44px, (max-width: 1000px) 48px, 60px" loading="eager"/>
-        <span className={styles.wordmark}>NORTH<span className={styles.brandMark}/></span>
+        <Image className={styles.logo} src="/images/brand/north-emblem.png" alt="" width={112} height={112}
+          sizes="(max-width: 380px) 80px, (max-width: 700px) 88px, (max-width: 1000px) 96px, 112px" loading="eager"/>
       </Link>
       <nav aria-label="Main navigation" className={styles.desktopNav}>
         {navigation.map(item => {

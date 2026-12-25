@@ -9,11 +9,9 @@
 .utility { background: #f7f9fc; border-bottom: 1px solid #dfe6ef; color: #686783; font-size: .65rem; }
 .main, .utility > div, .grid { width: min(calc(100% - 112px), 1320px); max-width: none; }
 .utility > div { display: flex; justify-content: space-between; gap: 24px; padding-block: 7px; }
-.main { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 86px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; font-family: var(--font-manrope), sans-serif; font-size: 2rem; font-weight: 850; letter-spacing: -.07em; color: #030194; line-height: 1; }
-.logo { display: block; width: 60px; height: 60px; flex-shrink: 0; object-fit: contain; }
-.wordmark { display: inline-flex; align-items: baseline; }
-.brandMark { width: 6px; height: 6px; margin-left: 4px; background: #00ffff; }
+.main { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-main-height); }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; line-height: 1; }
+.logo { display: block; width: var(--header-logo-size); height: var(--header-logo-size); flex-shrink: 0; object-fit: contain; }
 .desktopNav { display: flex; align-items: center; gap: 21px; font-size: .875rem; }
 .desktopNav > a, .group > a { position: relative; padding-block: 30px; white-space: nowrap; }
 .desktopNav > a:hover, .group > a:hover { color: #030194; text-decoration: underline; text-decoration-color: #00ffff; text-underline-offset: 12px; }
@@ -23,7 +21,7 @@
 .toggle { display: grid; place-items: center; min-width: 28px; min-height: 36px; padding: 5px; }
 .toggle svg, .mobileGroup summary svg { transition: transform .18s; }
 .toggle[aria-expanded="true"] svg, .mobileGroup[open] summary svg { transform: rotate(180deg); }
-.megaPanel { position: absolute; top: 100%; left: 0; right: 0; z-index: 51; padding-block: 48px 50px; max-height: calc(100dvh - 130px); overflow-y: auto; background: #fff; border-block: 1px solid #e1e7ef; box-shadow: 0 20px 35px #0301940c; }
+.megaPanel { position: absolute; top: 100%; left: 0; right: 0; z-index: 51; padding-block: 48px 50px; max-height: calc(100dvh - var(--header-main-height) - var(--header-utility-height) - 1px); overflow-y: auto; background: #fff; border-block: 1px solid #e1e7ef; box-shadow: 0 20px 35px #0301940c; }
 .megaPanel[hidden], .mobileNav[hidden] { display: none; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 42px 44px; list-style: none; margin-block: 0; }
 .megaPanel[data-columns="3"] .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -45,15 +43,14 @@
 }
 @media (max-width: 1000px) {
   .desktopNav, .megaPanel { display: none; }
-  .main { height: 70px; gap: 12px; }
+  .main { gap: 12px; }
   .utility > div { height: 28px; align-items: center; padding-block: 0; }
   .utility span:last-child { display: none; }
   .utility span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .brand { margin-right: auto; font-size: 1.8rem; }
-  .logo { width: 48px; height: 48px; }
+  .brand { margin-right: auto; }
   .contact { padding: 11px 14px; font-size: .75rem; }
   .mobileToggle { display: inline-flex; }
-  .mobileNav { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; padding: 12px 32px 24px; max-height: calc(100dvh - 99px); overflow-y: auto; overscroll-behavior: contain; background: #fff; border-bottom: 1px solid #dfe6ef; box-shadow: 0 14px 25px #0301940b; }
+  .mobileNav { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; padding: 12px 32px 24px; max-height: calc(100dvh - var(--header-main-height) - var(--header-utility-height) - 1px); overflow-y: auto; overscroll-behavior: contain; background: #fff; border-bottom: 1px solid #dfe6ef; box-shadow: 0 14px 25px #0301940b; }
   .mobileNav > a { display: block; padding-block: 13px; min-height: 48px; }
   .mobileNav a[aria-current="page"] { color: #030194; font-weight: 650; }
   .mobileGroup { border-bottom: 1px solid #edf0f5; }
@@ -67,13 +64,9 @@
 }
 @media (max-width: 700px) {
   .main, .utility > div { width: calc(100% - 40px); }
-  .brand { gap: 8px; font-size: 1.65rem; }
-  .logo { width: 44px; height: 44px; }
   .mobileNav { padding-inline: 20px; }
 }
 @media (max-width: 380px) {
   .main { gap: 8px; }
-  .brand { gap: 6px; font-size: 1.4rem; }
-  .logo { width: 38px; height: 38px; }
   .contact { padding-inline: 10px; font-size: .7rem; }
 }

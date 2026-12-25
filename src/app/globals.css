@@ -243,3 +243,10 @@ footer :focus-visible{outline-color:var(--accent)}
 @media(max-width:1000px){.mega-panel{display:none}.desktop-nav{display:none}}
 
 .footer-brand .footer-company-details{font-size:.875rem;line-height:1.65;overflow-wrap:anywhere;margin-top:16px;margin-bottom:0}
+
+/* Keep the emblem, navigation panels and anchor clearance in sync. */
+:root { --header-logo-size: 112px; --header-main-height: 128px; --header-utility-height: 34px; }
+html { scroll-padding-top: calc(var(--header-main-height) + var(--header-utility-height) + 12px); }
+@media (max-width: 1000px) { :root { --header-logo-size: 96px; --header-main-height: 112px; --header-utility-height: 29px; } }
+@media (max-width: 700px) { :root { --header-logo-size: 88px; --header-main-height: 104px; } }
+@media (max-width: 380px) { :root { --header-logo-size: 80px; --header-main-height: 96px; } }
